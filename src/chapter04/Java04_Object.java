@@ -19,7 +19,7 @@ public class Java04_Object {
         // 传递参数
         user.sayHello(name, age);
 
-        user.test(11, "bbb");
+        user.test(11, "bbb", "ccc");
     }
 }
 
@@ -28,7 +28,12 @@ class  User {
         // 使用参数
         System.out.println("Hello-" + name + " / " + age);
     }
-    void test(int age ,String... name){
-        System.out.println("test-" + age + "-" + name);
+    void test(int age ,String... values){
+        System.out.println("test-" + age);
+        // 可变参数本质上是数组，可以通过循环遍历
+        for (Object value : values) {
+            System.out.print(value + " ");
+        }
+        System.out.println(); // 换行
     }
 }
